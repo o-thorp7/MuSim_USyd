@@ -8,6 +8,7 @@ set -euo pipefail
 
 # Get config file from first argument, default to config/default.sh
 # CONFIG_FILE="${1:-config/default.sh}"
+# Use the September–October 2026 configuration by default
 CONFIG_FILE="${1:-config/sep29_oct09_2026.sh}"
 
 if [[ ! -f "${CONFIG_FILE}" ]]; then

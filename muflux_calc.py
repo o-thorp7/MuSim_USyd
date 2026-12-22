@@ -83,7 +83,7 @@ class TestAtmosphere(CorsikaAtmosphere):
 
 # print("these are my args", sys.argv)
 print("these are my args", sys.argv)
-
+# Accept spline file, output directory and timestamp
 if len(sys.argv) != 4:
     raise SystemExit(
         "Usage: muflux_calc.py <spline_file> <output_directory> <timestamp>"
@@ -94,7 +94,7 @@ output_dir = Path(sys.argv[2])
 timestamp = str(sys.argv[3])
 
 output_dir.mkdir(parents=True, exist_ok=True)
-
+# Read zenith angle settings from the configuration
 theta_min = float(os.environ.get("THETA_MIN", 5))
 theta_max = float(os.environ.get("THETA_MAX", 81))
 theta_step = float(os.environ.get("THETA_STEP", 5))
@@ -111,7 +111,7 @@ t_atmosphere = TestAtmosphere(
 )
 
 print("Defining MCEq run")
-
+# Initialise MCEq once per timestamp
 mceq_run = MCEqRun(
     interaction_model="SIBYLL23E",
     primary_model=(pm.HillasGaisser2012, "H3a"),
@@ -122,6 +122,7 @@ print("Setting density model")
 mceq_run.set_density_model(t_atmosphere)
 
 e_grid = mceq_run.e_grid
+# Save a shared energy grid for all angles
 egrid_outfile = output_dir / "egrid.npy"
 
 # Multiple jobs may reach this section simultaneously.
@@ -131,10 +132,10 @@ if not egrid_outfile.exists():
     np.save(temporary_egrid, e_grid)
     os.replace(temporary_egrid, egrid_outfile)
     print(f"Saved energy grid to {egrid_outfile}")
-
+# Calculate all zenith angles within a single job
 for theta in thetas:
     outfile = output_dir / f"muflux_{timestamp}_{theta:g}.npy"
-
+    # Skip existing flux outputs when restarting
     if outfile.exists() and outfile.stat().st_size > 0:
         print(f"Already exists, skipping: {outfile}")
         continue

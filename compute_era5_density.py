@@ -187,14 +187,14 @@ def compute_density_from_era5_file( file_prefix, ztype_dict, date_targ ):
 #         print( 'Processing prefix ', pfx, ' on ', date_nw )
 for pfx in era5_prefix_list:
     for date_nw in date_list:
-
+        # Check for existing density files before processing
         out_subdir = DENSITY_DIR / pfx
         out_subdir.mkdir(parents=True, exist_ok=True)
 
         outfname = out_subdir / date_nw.strftime(
             "density_" + pfx + "_%Y-%m-%d_%HUTC.pkl"
         )
-
+        # Skip non-empty outputs to resume interrupted runs
         if outfname.exists() and outfname.stat().st_size > 0:
             print("Already exists, skipping: ", outfname)
             continue

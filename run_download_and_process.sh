@@ -66,7 +66,7 @@ function request_date_loop {
 # Opening message
 date
 echo Starting to run downloads with config: ${CONFIG_FILE}
-
+# Track parallel download processes by PID
 pids=()
 
 for script in $download_script_list; do
@@ -77,7 +77,7 @@ for script in $download_script_list; do
 done
 
 echo "Waiting for all download processes to finish."
-
+# Stop density generation if any download process fails
 download_failed=0
 
 for pid in "${pids[@]}"; do

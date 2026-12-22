@@ -59,7 +59,7 @@ for f in "${FILES[@]}"; do
         echo "Skipping unrecognized filename format: ${fname}" >&2
         continue
     fi
-
+    
     # #TODO: use one batch per time for all elevation angles?
     # for th in $(seq ${THETA_MIN} ${THETA_STEP} ${THETA_MAX}); do
     #     outfile="${OUTPUT_DIR}/muflux_${timestamp}_${th}.npy"
@@ -87,6 +87,7 @@ for f in "${FILES[@]}"; do
     #         JOBIDS+=("${jid}")
     #     fi
     # done
+        # Check whether all angle outputs already exist
         all_outputs_exist=true
 
     for ((th=THETA_MIN; th<THETA_MAX; th+=THETA_STEP)); do
@@ -97,12 +98,12 @@ for f in "${FILES[@]}"; do
             break
         fi
     done
-
+    # Skip timestamps with all expected outputs
     if [[ "${all_outputs_exist}" == true ]]; then
         echo "All muon outputs already exist, skipping: ${timestamp}"
         continue
     fi
-
+    # Submit one job per timestamp to reduce HPC job count
     jobname="muflux_${timestamp}"
 
     echo "Submitting one all-angle job for ${fname}"

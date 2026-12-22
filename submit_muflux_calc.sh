@@ -24,10 +24,11 @@ elif [[ "${ENV_TYPE}" == "conda" ]]; then
     source "${CONDA_BASE_PATH}/etc/profile.d/conda.sh"
     conda activate "${CONDA_ENV_NAME}"
 fi
-
+# Match thread counts to allocated SLURM CPUs
 export OMP_NUM_THREADS="${SLURM_CPUS_PER_TASK:-1}"
 export MKL_NUM_THREADS="${SLURM_CPUS_PER_TASK:-1}"
 
 echo "Starting all-angle muflux calculation for $3"
+# Run all zenith angles for one timestamp
 python3 muflux_calc.py "$1" "$2" "$3"
 echo "Finished all-angle muflux calculation for $3"

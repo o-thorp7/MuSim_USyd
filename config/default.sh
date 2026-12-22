@@ -45,6 +45,7 @@ CONFIG_NAME="$(basename "${BASH_SOURCE[0]}" .sh)"
 CONFIG_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(dirname "${CONFIG_DIR}")"
 # BASE_DIR="${REPO_ROOT}/${CONFIG_NAME}_${GIT_HASH}_results"
+# Use a fixed run name to reuse previous results
 RUN_NAME="june_july_2026"
 BASE_DIR="${REPO_ROOT}/${RUN_NAME}_results"
 
@@ -63,6 +64,7 @@ PREP_NTASKS=1 # -n
 PREP_NNODES=1 # -N
 PREP_NCPUS=1 # --cpus-per-task #TODO: check this value is ok
 # PREP_TIME="04:00:00" # --time
+# Extend preparation time for large ERA5 downloads
 PREP_TIME="48:00:00"
 PREP_MEM="1G" # --mem #TODO: check this value is ok
 
@@ -83,6 +85,7 @@ MUFLUX_MEM="3G" # --mem
 # -------------------
 ENV_TYPE="venv"             # "venv" or "conda"
 # VENV_PATH="${REPO_ROOT}/isp_venv"
+# Use the HPC virtual environment
 VENV_PATH="/users/PAS2635/zyin8122/.venv"
 CONDA_ENV_NAME="isp"
 CONDA_BASE_PATH="${HOME}/miniconda3"

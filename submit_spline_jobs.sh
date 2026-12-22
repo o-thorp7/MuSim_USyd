@@ -62,7 +62,7 @@ for f in "${FILES[@]}"; do
 
     outfile="${OUTPUT_DIR}/avg_spline_${timestamp}.npy"
     jobname="spline_${timestamp}"
-
+    # Skip existing non-empty spline files
     if [[ -s "${outfile}" ]]; then
     echo "Already exists, skipping: ${outfile}"
     continue
